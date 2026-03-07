@@ -6,6 +6,7 @@
 		<title>Саша</title>
 		<link rel="shortcut icon" href="./rose.png">
 		<link rel="stylesheet" href="https://use.typekit.net/eqx3jwb.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap">
 		<link rel="stylesheet" type="text/css" href="./style.css">
 		<script>document.documentElement.className = "js";
 
@@ -35,17 +36,105 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
 						<div class="grid__item pos-10"><div class="grid__item-img" style="background-image:url(./img/img10.jpg);" class="hover"></div></div>
 					</div>
 					<h2 class="content__title no-select"><span>Саша</span></h2>
-					<h2 class="content__title no-select"><span class="content__title-sub">Цитату</span></h2>
+					<h2 class="content__title no-select"><span class="content__title-sub">Ты:</span></h2>
 				</div>
 			</section>
-			<section class="section section--placeholder"><div class="section__placeholder">Блок 2</div></section>
-			<section class="section section--placeholder"><div class="section__placeholder">Блок 3</div></section>
-			<section class="section section--placeholder"><div class="section__placeholder">Блок 4</div></section>
-			<section class="section section--placeholder"><div class="section__placeholder">Блок 5</div></section>
+			<section class="section section--books">
+				<div class="section__bg" style="background-image: url(./img/bg/bg1.jpg);"></div>
+				<div class="section__content section__content--books">
+					<h2 class="section__title">Умная и начитанная</h2>
+					<p class="section__text">
+						Ты умеешь видеть больше, чем другие.<br>
+						С тобой можно говорить часами обо всём на свете.<br>
+						Твоя любознательность делает тебя невероятно интересной.
+					</p>
+				</div>
+			</section>
+			<section class="section section--beautiful">
+				<div class="section__bg section__bg--beautiful" style="background-image: url(./img/bg/bg2.png);"></div>
+				<div class="section__content section__content--beautiful">
+					<img class="section__text-img" src="./img/beautiful_text.png" alt="Красивая">
+				</div>
+				<div class="section__photo-wrap">
+					<img class="section__photo" src="./img/beautiful.png" alt="">
+				</div>
+			</section>
+			<section class="section section--creative">
+				<div class="section__content section__content--creative">
+					<h2 class="section__title">Творческая</h2>
+					<p class="section__text">
+						В тебе есть то, что невозможно выучить.
+					</p>
+					<p class="section__text section__text--accent">
+						Воображение.<br>
+						Чувство красоты.<br>
+						Умение создавать что-то своё.
+					</p>
+				</div>
+				<div class="creative-slideshow">
+					<div class="creative-slideshow__frame">
+						<div class="creative-slideshow__track">
+							<img class="creative-slideshow__img" src="./img/works/work1.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work2.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work3.png" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work4.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work5.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work1.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work2.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work3.png" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work4.jpg" alt="">
+							<img class="creative-slideshow__img" src="./img/works/work5.jpg" alt="">
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section section--warm">
+				<div class="warm-cards">
+					<div class="warm-card warm-card--text">
+						<h2 class="section__title">Добрая и сильная</h2>
+						<p class="section__text">
+							Ты умеешь делать мир вокруг теплее.
+						</p>
+						<p class="section__text">
+							Людям рядом с тобой становится легче,<br>
+							спокойнее и радостнее.
+						</p>
+						<p class="section__text">
+							Твоей силой невозможно не восхищаться.<br>
+							При этом ты остаёшься удивительно нежной.
+						</p>
+					</div>
+					<div class="warm-card warm-card--photo">
+						<img class="warm-card__img" src="./img/warm.jpg" alt="">
+					</div>
+				</div>
+			</section>
+			<section class="section section--final">
+				<div class="section__content section__content--final">
+					<h2 class="section__title section__title--final">Ты неповторима</h2>
+					<p class="section__text">
+						В тебе сочетается столько разных граней.<br>
+						Ум, красота, доброта, творчество, искренность.
+					</p>
+					<p class="section__text section__text--final">
+						И именно это делает тебя уникальной.
+					</p>
+				</div>
+			</section>
 		</main>
         <svg class="cursor" width="80" height="80" viewBox="0 0 80 80">
 			<circle class="cursor__inner" cx="40" cy="40" r="20"></circle>
 		</svg>
 		<script src="./script.js"></script>
+		<script>
+			document.querySelectorAll('.section--beautiful').forEach(function(section) {
+				var obs = new IntersectionObserver(function(entries) {
+					entries.forEach(function(e) {
+						if (e.isIntersecting) e.target.classList.add('section--visible');
+					});
+				}, { threshold: 0.3 });
+				obs.observe(section);
+			});
+		</script>
 	</body>
 </html>
